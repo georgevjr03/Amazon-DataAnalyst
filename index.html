@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0c0f;
+    --surface: #111418;
+    --surface2: #1a1e25;
+    --border: #232830;
+    --accent: #FF9900;
+    --accent2: #00A8CC;
+    --text: #e8ecf0;
+    --muted: #7a8394;
+    --green: #00c48c;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,12,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 13px; text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.35;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-content { position: relative; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+  h1 .accent { color: var(--accent); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.2vw, 22px);
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 40px;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub span { color: var(--text); font-weight: 500; }
+
+  .hero-metrics {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    margin-bottom: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .metric { }
+  .metric-val {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+    text-decoration: none; border-radius: 4px;
+    transition: all 0.2s;
+    font-family: var(--sans);
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #000;
+  }
+  .btn-primary:hover { background: #e68900; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--muted); }
+
+  /* SECTIONS */
+  section { padding: 96px 48px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 48px;
+    line-height: 1.15;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .tag.active { border-color: var(--accent); color: var(--accent); }
+
+  .about-programmes { }
+  .prog-item {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: border-color 0.2s;
+  }
+  .prog-item:hover { border-color: var(--accent); }
+  .prog-name { font-size: 14px; font-weight: 600; }
+  .prog-org { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .prog-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .exp-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px 36px;
+    margin-bottom: 20px;
+    background: var(--bg);
+    transition: border-color 0.25s;
+  }
+  .exp-item:hover { border-color: var(--border); border-color: rgba(255,153,0,0.3); }
+
+  .exp-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 8px;
+  }
+  .exp-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .exp-company { font-size: 13px; color: var(--accent); font-weight: 500; }
+  .exp-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .exp-bullets li strong { color: var(--text); font-weight: 600; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: rgba(255,153,0,0.4); transform: translateY(-2px); }
+  .skill-icon {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .skill-name { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+  .skill-items { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* RESEARCH */
+  #research { background: var(--surface); border-top: 1px solid var(--border); }
+  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .research-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    transition: border-color 0.2s;
+  }
+  .research-card:hover { border-color: rgba(0,168,204,0.4); }
+  .research-type {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .research-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
+  .research-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .research-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    background: var(--surface2);
+    border-radius: 3px;
+    color: var(--accent2);
+    letter-spacing: 0.04em;
+  }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  .contact-inner { max-width: 640px; margin: 0 auto; }
+  .contact-inner p { color: var(--muted); font-size: 16px; margin-bottom: 40px; line-height: 1.7; }
+  .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  footer p { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .delay-1 { animation-delay: 0.15s; opacity: 0; }
+  .delay-2 { animation-delay: 0.3s; opacity: 0; }
+  .delay-3 { animation-delay: 0.45s; opacity: 0; }
+  .delay-4 { animation-delay: 0.6s; opacity: 0; }
+
+  /* CURSOR LINE — signature element */
+  .cursor-line {
+    display: inline-block;
+    width: 3px; height: 0.85em;
+    background: var(--accent);
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1.1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 64px; }
+    section { padding: 64px 24px; }
+    .about-grid, .research-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-metrics { gap: 24px; }
+    footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">GV.portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">Data Analyst · Dubai, UAE</div>
+    <h1 class="fade-up delay-1">
+      Turning operational<br>data into <span class="accent">decisions</span><span class="cursor-line"></span>
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      <span>George Varughese</span> — SQL pipelines, Python automation, and applied ML research.<br>
+      Built for environments that measure everything and tolerate ambiguity in nothing.
+    </p>
+
+    <div class="hero-metrics fade-up delay-3">
+      <div class="metric">
+        <div class="metric-val">~40%</div>
+        <div class="metric-label">Reporting effort cut via automation</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">15→2%</div>
+        <div class="metric-label">Data integration error rate reduction</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">500+</div>
+        <div class="metric-label">Live records in production pipelines</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">3×</div>
+        <div class="metric-label">Globally competitive programmes selected</div>
+      </div>
+    </div>
+
+    <div class="hero-cta fade-up delay-4">
+      <a href="mailto:georgevjr03@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="#experience" class="btn btn-secondary">View experience ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <h2>Analytical by training.<br>Curious by default.</h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am a Computer Engineering graduate with <strong>2+ years of experience</strong> building data pipelines, SQL reporting workflows, and Python automation tools in enterprise and government environments in the UAE and Saudi Arabia.</p>
+        <p>My research background spans <strong>Graph RAG systems</strong> at an MIT-founded AI startup (San Francisco) and <strong>Automatic Lyric Transcription for Indic Languages</strong> — work that required building training pipelines, evaluating ML models quantitatively, and publishing structured findings. Both projects reflect the same instinct: turn unstructured, messy information into something reliable, queryable, and useful.</p>
+        <p>I operate well in <strong>metrics-obsessive environments</strong> — ones where analysis is expected to explain root causes, not just report symptoms. The AMET data analytics space, and Amazon in particular, is exactly the context I am working toward.</p>
+
+        <div class="about-tags">
+          <span class="tag active">SQL</span>
+          <span class="tag active">Python · pandas</span>
+          <span class="tag active">Graph RAG</span>
+          <span class="tag">AWS (CCP)</span>
+          <span class="tag">JIRA</span>
+          <span class="tag">Root Cause Analysis</span>
+          <span class="tag">NLP / Whisper</span>
+          <span class="tag">KPI Dashboards</span>
+        </div>
+      </div>
+
+      <div class="about-programmes">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:20px; font-family:var(--mono); letter-spacing:0.04em; text-transform:uppercase;">Selected for</p>
+        <div class="prog-item">
+          <div>
+            <div class="prog-name">McKinsey Forward Programme</div>
+            <div class="prog-org">McKinsey & Company</div>
+          </div>
+          <div class="prog-year">2025</div>
+        </div>
+        <div class="prog-item">
+          <div>
+            <div class="prog-name">Oxford ML Summer School</div>
+            <div class="prog-org">OxML · University of Oxford</div>
+          </div>
+          <div class="prog-year">2025</div>
+        </div>
+        <div class="prog-item">
+          <div>
+            <div class="prog-name">HPAIR Harvard Delegate</div>
+            <div class="prog-org">Harvard Project for Asian & International Relations</div>
+          </div>
+          <div class="prog-year">2025</div>
+        </div>
+        <div class="prog-item">
+          <div>
+            <div class="prog-name">AWS Certified Cloud Practitioner</div>
+            <div class="prog-org">Amazon Web Services</div>
+          </div>
+          <div class="prog-year">Active</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Experience</div>
+    <h2>Where the data work<br>actually happened.</h2>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Data & IT Operations Analyst</div>
+          <div class="exp-company">Reach Group · Dubai, UAE</div>
+        </div>
+        <div class="exp-meta">May 2025 – Present<br>Government Sector</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Design and maintain <strong>SQL reporting workflows</strong> (MySQL, MS SQL) across 500+ live operational records for UAE government-sector clients — extracting, cleaning, and structuring data for weekly and monthly reviews.</li>
+        <li>Built <strong>Python (pandas) automation scripts</strong> that eliminated ~40% of manual reporting effort while improving data consistency across KPI outputs.</li>
+        <li>Design and maintain <strong>operational dashboards</strong> tracking incident trends, SLA compliance, and recurring defect patterns — surfacing actionable insights for client and team leadership.</li>
+        <li>Own the full data lifecycle: ingestion, validation, categorisation, escalation, and <strong>RCA documentation</strong> — enabling repeatable, audit-ready analysis across multiple client accounts.</li>
+        <li>Identify recurring error patterns in support data and present <strong>structured trend findings</strong> to team leads, driving process improvements that reduce repeat incidents.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Data Integration Analyst</div>
+          <div class="exp-company">Emdad Human Resources · Riyadh, KSA (Remote)</div>
+        </div>
+        <div class="exp-meta">Oct 2024 – May 2025<br>Government Integration</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Investigated a live <strong>government data integration running at 15% error rate</strong> with no existing documentation — mapped the full data flow, identified root error patterns, and rebuilt validation checks.</li>
+        <li>Reduced error rate from <strong>15% to under 2% in six weeks</strong> without system downtime; authored incident notes, RCA summary, and a structured handover guide from scratch.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">AI Research & Technical Support Analyst</div>
+          <div class="exp-company">Maura · MIT-Founded AI Startup, San Francisco (Remote)</div>
+        </div>
+        <div class="exp-meta">Aug 2023 – Oct 2024<br>AI / Startup</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Contributed to early-stage <strong>Graph RAG</strong> (Retrieval-Augmented Generation) research — building and testing knowledge graph pipelines to improve LLM query accuracy over structured data.</li>
+        <li>Triaged and reproduced defects in an ARKit/Firebase iOS application; produced <strong>structured root cause reports</strong> consumed directly by engineering and ML teams.</li>
+        <li>Operated inside a <strong>US-rooted, documentation-first startup culture</strong>: end-to-end ownership, async collaboration, and fast iteration across UAE, Sweden, and the USA.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <h2>The tools. The methods.<br>The things that ship.</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">01 · Data</div>
+        <div class="skill-name">Analytics & SQL</div>
+        <div class="skill-items">SQL (MySQL, MS SQL, PostgreSQL) · Python (pandas, automation) · Advanced Excel · KPI dashboards · SLA tracking · defect trend analysis</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">02 · Cloud</div>
+        <div class="skill-name">AWS & Cloud</div>
+        <div class="skill-items">AWS Certified CCP · EC2 · IAM · S3 · conceptual familiarity with Redshift, Glue, Lambda · cloud-native data architecture patterns</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">03 · AI/ML</div>
+        <div class="skill-name">Applied AI & ML</div>
+        <div class="skill-items">Graph RAG pipelines · knowledge graph construction · Whisper / CTC speech models · NLP training pipelines · LLM experimentation · quantitative model evaluation</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">04 · Ops</div>
+        <div class="skill-name">Reporting & Ops</div>
+        <div class="skill-items">JIRA lifecycle management · SOPs · RCA reports · incident documentation · handover guides · audit-ready record-keeping</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-label">Research</div>
+    <h2>Things I built because<br>I wanted to understand them.</h2>
+
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="research-type">AI Infrastructure · Graph RAG</div>
+        <div class="research-title">Knowledge Graph Pipelines for LLM Query Accuracy</div>
+        <div class="research-desc">At Maura (MIT-founded AI startup), contributed to Graph RAG research — building pipelines that transform unstructured data into structured knowledge graphs queryable by large language models. Focused on improving retrieval accuracy and reducing hallucinations in enterprise query contexts. The work required designing data transformation logic, evaluating output quality, and iterating on graph schema design.</div>
+        <div class="research-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Graph RAG</span>
+          <span class="stack-tag">LLM</span>
+          <span class="stack-tag">Knowledge Graphs</span>
+          <span class="stack-tag">Firebase</span>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-type">Applied NLP · Low-Resource Languages</div>
+        <div class="research-title">Automatic Lyric Transcription for Indic Languages</div>
+        <div class="research-desc">Independent research applying Whisper and CTC-based speech-to-text models to low-resource Indic language datasets. Built custom training and evaluation pipelines in Python, adapted pre-trained models to domain-specific audio data, and published quantitative findings. The project reflects self-directed ML curiosity — building training infrastructure, measuring outputs rigorously, and learning from failure modes in model outputs.</div>
+        <div class="research-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Whisper</span>
+          <span class="stack-tag">CTC</span>
+          <span class="stack-tag">NLP</span>
+          <span class="stack-tag">Training Pipelines</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div class="section-label" style="text-align:center;">Contact</div>
+      <h2>Let's talk data.</h2>
+      <p>Based in Dubai, UAE. Available immediately. Open to data analyst, analytics engineering, and operations intelligence roles — particularly within organisations that run on metrics and expect analysis to drive decisions, not just describe them.</p>
+      <div class="contact-links">
+        <a href="mailto:georgevjr03@gmail.com" class="contact-link">✉ georgevjr03@gmail.com</a>
+        <a href="tel:+971509382514" class="contact-link">✆ +971 50 938 2514</a>
+        <a href="https://georgevjr03.github.io/portfolio" target="_blank" class="contact-link">⬡ Portfolio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 George Varughese · Dubai, UAE</p>
+  <p>UAE Residence Visa · UAE Driving License</p>
+</footer>
+
+<script>
+  // Subtle scroll-triggered fade for section content
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-item, .skill-card, .research-card, .prog-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
